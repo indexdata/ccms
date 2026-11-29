@@ -1,5 +1,13 @@
 # development
 
+* Harvesting now automatically resumes where it left off when the
+  server is restarted.
+
+* The data source for harvesting can now be set in the server
+  configuration file.
+
+# v0.0.34
+
 * A new project property `filter` has been added.  It names an
   existing filter that will be automatically applied to all queries on
   the set `object` within the project.
