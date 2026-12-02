@@ -1,4 +1,4 @@
-# development
+# v0.0.35
 
 * Harvesting now automatically resumes where it left off when the
   server is restarted.
