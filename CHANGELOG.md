@@ -1,5 +1,7 @@
 # development
 
+* The action `retire` has been renamed to `select`.
+
 * The project property `filter` has been renamed to `object_filter`.
 
 # v0.0.35

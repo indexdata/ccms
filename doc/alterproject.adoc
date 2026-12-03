@@ -56,7 +56,7 @@ metadata.  The `set` action is used for single-value properties, while
 
 |`action`
 |single-value
-|action name (`acquire`, `retire`, `digitize`, `move`, `other`)
+|action name (`acquire`, `select`, `digitize`, `move`, `other`)
 
 |`mou_link`
 |single-value

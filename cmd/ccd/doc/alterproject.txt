@@ -34,7 +34,7 @@ Properties
   Property        Type                            Value
 title         single-value text
 
-action        single-value action name (acquire, retire, digitize, move, other)
+action        single-value action name (acquire, select, digitize, move, other)
 
 mou_link      single-value text
 
