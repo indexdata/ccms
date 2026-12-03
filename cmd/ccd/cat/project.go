@@ -733,7 +733,7 @@ func AlterProjectSetProperty(db *dbx.DB, project, property, value string, string
 	}
 	if property == "action" {
 		switch value {
-		case "acquire", "retire", "digitize", "move", "other":
+		case "acquire", "select", "digitize", "move", "other":
 			// NOP
 		case "null":
 			writeValue = ""
