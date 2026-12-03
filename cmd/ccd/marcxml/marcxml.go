@@ -47,6 +47,49 @@ func Unmarshal(data []byte) (*MARCXML, error) {
 	return &marc, nil
 }
 
+func (m *MARCXML) LookupFormItem() string {
+	cf := m.Controlfields
+	for i := range cf {
+		if cf[i].Tag == "008" && len(cf[i].Value) >= 29 {
+			var b strings.Builder
+			b.WriteRune(rune(cf[i].Value[22]))
+			b.WriteRune(rune(cf[i].Value[28]))
+			return b.String()
+		}
+	}
+	return ""
+}
+
+func (m *MARCXML) LookupActionNote() string {
+	df := m.Datafields
+	for i := range df {
+		if df[i].Tag == "583" {
+			sf := df[i].Subfields
+			for j := range sf {
+				if sf[j].Code == "a" || sf[j].Code == "c" || sf[j].Code == "d" || sf[j].Code == "f" || sf[j].Code == "5" {
+					return sf[j].Value
+				}
+			}
+		}
+	}
+	return ""
+}
+
+func (m *MARCXML) LookupLoanability() string {
+	df := m.Datafields
+	for i := range df {
+		if df[i].Tag == "999" && df[i].Ind1 == "1" && df[i].Ind2 == "1" {
+			sf := df[i].Subfields
+			for j := range sf {
+				if sf[j].Code == "p" {
+					return sf[j].Value
+				}
+			}
+		}
+	}
+	return ""
+}
+
 func (m *MARCXML) LookupHoldingsCount() int16 {
 	var count int16
 	df := m.Datafields

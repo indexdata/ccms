@@ -132,8 +132,11 @@ func createTableAttr(tx pgx.Tx) error {
 		"id bigint primary key," +
 		"author text," +
 		"title text," +
+		"form_item text," +
 		"full_vendor_name text," +
 		"availability text," +
+		"action_note text," +
+		"loanability text," +
 		"library_count smallint not null," +
 		"library_holdings_count smallint not null," +
 		"online_database_holdings_count smallint not null," +

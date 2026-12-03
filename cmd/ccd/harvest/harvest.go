@@ -165,8 +165,11 @@ func harvestLoop(connString, baseURL string) {
 			}
 			//title245 := strings.Join([]string{title245a, title245b}, "\n")
 			title := nilIfEmpty(&title245)
+			formItem := m.LookupFormItem()
 			fullVendorName := m.Lookup("999", "1", "3", "a")
 			availability := m.Lookup("999", "1", "3", "z")
+			actionNote := m.LookupActionNote()
+			loanability := m.LookupLoanability()
 			//placePub := m.Lookup("260", "a")
 
 			libraryCount := m.LookupLibraryCount()
@@ -202,9 +205,9 @@ func harvestLoop(connString, baseURL string) {
 			}
 
 			if id != 0 {
-				q = "insert into ccms.attr (id, author, title, full_vendor_name, availability, library_count, library_holdings_count, online_database_holdings_count, vendor_holdings_count, holdings_count) " +
-					"values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) on conflict do nothing"
-				if _, err = tx.Exec(ctx, q, id, author, title, fullVendorName, availability, libraryCount, libraryHoldingsCount, onlineDatabaseHoldingsCount, vendorHoldingsCount, holdingsCount); err != nil {
+				q = "insert into ccms.attr (id, author, title, form_item, full_vendor_name, availability, action_note, loanability, library_count, library_holdings_count, online_database_holdings_count, vendor_holdings_count, holdings_count) " +
+					"values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) on conflict do nothing"
+				if _, err = tx.Exec(ctx, q, id, author, title, formItem, fullVendorName, availability, actionNote, loanability, libraryCount, libraryHoldingsCount, onlineDatabaseHoldingsCount, vendorHoldingsCount, holdingsCount); err != nil {
 					logError("writing to table attr: " + err.Error())
 					return
 				}
