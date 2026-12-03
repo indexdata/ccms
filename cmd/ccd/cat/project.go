@@ -719,7 +719,7 @@ func AlterProjectSetProperty(db *dbx.DB, project, property, value string, string
 		if !stringLiteral && value != "null" {
 			return invalidValueError(property, value)
 		}
-	case "action", "filter":
+	case "action", "object_filter":
 		if stringLiteral {
 			return invalidValueError(property, value)
 		}
@@ -741,7 +741,7 @@ func AlterProjectSetProperty(db *dbx.DB, project, property, value string, string
 			return errors.New("action \"" + value + "\" does not exist")
 		}
 	}
-	if property == "filter" {
+	if property == "object_filter" {
 		if value == "null" {
 			writeValue = ""
 		} else {
@@ -774,7 +774,7 @@ func AlterProjectSetProperty(db *dbx.DB, project, property, value string, string
 }
 
 func ProjectFilter(db *dbx.DB, project string) (string, error) {
-	sql := "select filter from ccms.project where name=$1"
+	sql := "select object_filter from ccms.project where name=$1"
 	var filter string
 	err := db.QueryRow(db.Ctx, sql, project).Scan(&filter)
 	switch {
@@ -788,7 +788,7 @@ func ProjectFilter(db *dbx.DB, project string) (string, error) {
 }
 
 func ProjectProperties(db *dbx.DB, project string) ([][2]string, error) {
-	var title, action, mouLink, funds /*locations,*/, origins, destinations, tracks, filter string
+	var title, action, mouLink, funds /*locations,*/, origins, destinations, tracks, objectFilter string
 	// loc as (
 	//     select p.id project_id,
 	//            coalesce(string_agg(l.name||':'||l.title, '|' order by l.name), '') locations
@@ -836,14 +836,14 @@ select p.title,
        coalesce(org.origins, '') origins,
        coalesce(dst.destinations, '') destinations,
        coalesce(trk.tracks, '') tracks,
-       p.filter
+       p.object_filter
        from ccms.project p
            left join fnd on p.id=fnd.project_id
            left join org on p.id=org.project_id
            left join dst on p.id=dst.project_id
            left join trk on p.id=trk.project_id
        where p.name=$1`
-	err := db.QueryRow(db.Ctx, sql, project).Scan(&title, &action, &mouLink, &funds /*&locations,*/, &origins, &destinations, &tracks, &filter)
+	err := db.QueryRow(db.Ctx, sql, project).Scan(&title, &action, &mouLink, &funds /*&locations,*/, &origins, &destinations, &tracks, &objectFilter)
 	switch {
 	case errors.Is(err, pgx.ErrNoRows):
 		return nil, fmt.Errorf("project %q does not exist", project)
@@ -863,7 +863,7 @@ select p.title,
 		{"origins", origins},
 		{"destinations", destinations},
 		{"tracks", tracks},
-		{"filter", filter},
+		{"object_filter", objectFilter},
 	}
 	return prop, nil
 }

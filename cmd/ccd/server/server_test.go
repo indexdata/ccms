@@ -66,10 +66,12 @@ func (t *test) send(cmd string) {
 }
 
 func (t test) error() {
+	t.t.Helper()
 	t.t.Errorf("error in test %d", t.count)
 }
 
 func (t test) fatal() {
+	t.t.Helper()
 	t.t.Fatalf("error in test %d", t.count)
 }
 
