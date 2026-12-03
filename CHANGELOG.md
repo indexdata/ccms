@@ -1,3 +1,7 @@
+# development
+
+* The project property `filter` has been renamed to `object_filter`.
+
 # v0.0.35
 
 * Harvesting now automatically resumes where it left off when the

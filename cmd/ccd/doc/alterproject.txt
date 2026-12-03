@@ -31,23 +31,23 @@ subvalue      A subvalue in a composite property.
 
 Properties
 
-  Property       Type                             Value
-title        single-value text
+  Property        Type                            Value
+title         single-value text
 
-action       single-value action name (acquire, retire, digitize, move, other)
+action        single-value action name (acquire, retire, digitize, move, other)
 
-mou_link     single-value text
+mou_link      single-value text
 
-funds        composite    fund name
+funds         composite    fund name
 
-origins      composite    location name (clockss, lehigh, nyu)
+origins       composite    location name (clockss, lehigh, nyu)
 
-destinations composite    location name
+destinations  composite    location name
 
-tracks       composite    track name
+tracks        composite    track name
 
-filter       single-value filter name, automatically applied to all queries on
-                          set object
+object_filter single-value filter name, automatically applied to all queries on
+                           set object
 
 Examples
 

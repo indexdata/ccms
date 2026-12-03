@@ -78,7 +78,7 @@ metadata.  The `set` action is used for single-value properties, while
 |composite
 |track name
 
-|`filter`
+|`object_filter`
 |single-value
 |filter name, automatically applied to all queries on set `object`
 |===
