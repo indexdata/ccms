@@ -139,7 +139,7 @@ func harvestLoop(connString, baseURL string) {
 			if err != nil {
 				// fmt.Printf("----\n%s\n----\n", string(record.Metadata.Body))
 				logError("parsing: " + identifier + ": " + err.Error())
-				// return
+				return
 			}
 			var datestamp string
 			datestamp, err = datestampSQL(record.Header.DateStamp)
