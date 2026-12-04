@@ -132,6 +132,10 @@ func harvestLoop(connString, baseURL string) {
 			// fmt.Printf("%#v\n", record.Metadata)
 			// fmt.Printf("%q\n", record.Metadata.Body)
 			identifier := strings.TrimPrefix(record.Header.Identifier, "oai:")
+			if record.Header.Status == "deleted" {
+				// logError("skipping deleted record: " + identifier)
+				continue
+			}
 			metadata := strings.TrimSpace(string(record.Metadata.Body))
 			var m *marcxml.MARCXML
 			m, err = marcxml.Unmarshal(record.Metadata.Body)
@@ -139,19 +143,19 @@ func harvestLoop(connString, baseURL string) {
 			if err != nil {
 				// fmt.Printf("----\n%s\n----\n", string(record.Metadata.Body))
 				logError("parsing: " + identifier + ": " + err.Error())
-				return
+				continue
 			}
 			var datestamp string
 			datestamp, err = datestampSQL(record.Header.DateStamp)
 			if err != nil {
 				logError(err.Error())
-				return
+				continue
 			}
 			var recordDatestamp time.Time
 			recordDatestamp, err = parseDatestamp(datestamp)
 			if err != nil {
 				logError(err)
-				return
+				continue
 			}
 			if recordDatestamp.After(newLastDatestamp) {
 				newLastDatestamp = recordDatestamp
@@ -188,7 +192,7 @@ func harvestLoop(connString, baseURL string) {
 
 			// temporarily skip records with no author to give us better example data
 			// if author == nil {
-			// 	return
+			// 	continue
 			// }
 
 			var id int64
